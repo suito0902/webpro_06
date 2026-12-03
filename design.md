@@ -79,43 +79,98 @@
 一覧画面ではID，球団名，所属リーグを表示する．
 球団名を選択すると詳細画面に移動し，全項目を表示する．
 
+
 ## 5. ページ遷移
+
+### 5.1 野球選手管理システム
 
 ```mermaid
 flowchart TD
     A[メニュー画面] --> B[野球選手一覧]
-    A --> C[プロ野球球場一覧]
-    A --> D[プロ野球球団一覧]
-
-    B --> E[選手詳細画面]
-    B --> F[選手追加画面]
-    E --> G[選手変更画面]
-    E --> H[選手削除確認画面]
-
-    C --> I[球場詳細画面]
-    C --> J[球場追加画面]
-    I --> K[球場変更画面]
-    I --> L[球場削除確認画面]
-
-    D --> M[球団詳細画面]
-    D --> N[球団追加画面]
-    M --> O[球団変更画面]
-    M --> P[球団削除確認画面]
+    B --> A
+    B --> C[選手詳細画面]
+    C --> B
+    B --> D[選手新規登録画面]
+    D --> E[新規登録処理]
+    E --> B
+    D -->|キャンセル| B
+    C --> F[選手編集画面]
+    F --> G[更新処理]
+    G --> B
+    F -->|キャンセル| C
+    C --> H[選手削除確認画面]
+    H --> I[削除処理]
+    I --> B
+    H -->|キャンセル| C
 ```
 
-各システムにおいて，データの追加，変更，削除が完了した後は，
-一覧画面に戻るようにする．
-また，各一覧画面からメニュー画面に戻れるようにする．
+### 5.2 プロ野球球場管理システム
+
+```mermaid
+flowchart TD
+    A[メニュー画面] --> B[球場一覧]
+    B --> A
+    B --> C[球場詳細画面]
+    C --> B
+    B --> D[球場新規登録画面]
+    D --> E[新規登録処理]
+    E --> B
+    D -->|キャンセル| B
+    C --> F[球場編集画面]
+    F --> G[更新処理]
+    G --> B
+    F -->|キャンセル| C
+    C --> H[球場削除確認画面]
+    H --> I[削除処理]
+    I --> B
+    H -->|キャンセル| C
+```
+
+### 5.3 プロ野球球団管理システム
+
+```mermaid
+flowchart TD
+    A[メニュー画面] --> B[球団一覧]
+    B --> A
+    B --> C[球団詳細画面]
+    C --> B
+    B --> D[球団新規登録画面]
+    D --> E[新規登録処理]
+    E --> B
+    D -->|キャンセル| B
+    C --> F[球団編集画面]
+    F --> G[更新処理]
+    G --> B
+    F -->|キャンセル| C
+    C --> H[球団削除確認画面]
+    H --> I[削除処理]
+    I --> B
+    H -->|キャンセル| C
+```
+
+### 5.4 ページ遷移の説明
+
+メニュー画面から，各システムの一覧画面へ移動する．
+一覧画面から対象のデータを選択すると，詳細画面へ移動する．
+
+新規登録は一覧画面から行い，編集および削除は詳細画面から行う．
+削除時には確認画面を表示し，誤操作によるデータの削除を防止する．
+
+新規登録，更新，削除の各処理が完了した後は，
+一覧画面へ戻り，処理結果を確認できるようにする．
 
 ## 6. URLの設計
 
-| 機能 | 野球選手 | プロ野球球場 | プロ野球球団 |
-| --- | --- | --- | --- |
-| 一覧表示 | /baseball | /stadium | /team |
-| 詳細表示 | /baseball/:number | /stadium/:number | /team/:number |
-| 追加処理 | /baseball_add | /stadium_add | /team_add |
-| 変更処理 | /baseball_edit | /stadium_edit | /team_edit |
-| 削除処理 | /baseball_delete | /stadium_delete | /team_delete |
+| 機能 | メソッド | 野球選手 | プロ野球球場 | プロ野球球団 |
+| --- | --- | --- | --- | --- |
+| 一覧表示 | GET | /baseball | /stadium | /team |
+| 詳細表示 | GET | /baseball/:number | /stadium/:number | /team/:number |
+| 新規登録画面 | GET | /baseball/create | /stadium/create | /team/create |
+| 新規登録処理 | POST | /baseball | /stadium | /team |
+| 編集画面 | GET | /baseball/edit/:number | /stadium/edit/:number | /team/edit/:number |
+| 更新処理 | POST | /baseball/update/:number | /stadium/update/:number | /team/update/:number |
+| 削除確認画面 | GET | /baseball/delete/:number | /stadium/delete/:number | /team/delete/:number |
+| 削除処理 | POST | /baseball/delete/:number | /stadium/delete/:number | /team/delete/:number |
 
 ## 7. 開発環境
 

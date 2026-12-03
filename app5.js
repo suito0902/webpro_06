@@ -195,5 +195,29 @@ app.post("/keiyo2/update/:number", (req, res) => {
 
     res.redirect('/keiyo2');
 });
+// 削除確認画面
+app.get("/keiyo2/delete/:number", (req, res) => {
+    const number = Number(req.params.number);
+    const detail = station2[number];
+
+    if (detail === undefined) {
+        return res.status(404).send("駅のデータが見つかりません");
+    }
+
+    res.render('keiyo2_delete', { id: number, data: detail });
+});
+
+// 削除処理
+app.post("/keiyo2/delete/:number", (req, res) => {
+    const number = Number(req.params.number);
+
+    if (station2[number] === undefined) {
+        return res.status(404).send("駅のデータが見つかりません");
+    }
+
+    station2.splice(number, 1);
+
+    res.redirect('/keiyo2');
+});
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
