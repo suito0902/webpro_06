@@ -129,8 +129,17 @@ app.get("/keiyo2", (req, res) => {
 });
 
 app.get("/keiyo2/:number", (req, res) => {
-    const number = req.params.number;
+    const number = Number(req.params.number);
+
+    console.log("number:", number);
+    console.log("station2.length:", station2.length);
+
     const detail = station2[number];
+
+    if (detail === undefined) {
+        return res.status(404).send("駅のデータが見つかりません");
+    }
+
     res.render('keiyo2_detail', { data: detail });
 });
 
