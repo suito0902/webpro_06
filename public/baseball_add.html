@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>野球選手登録</title>
+</head>
+<body>
+    <h2>野球選手登録</h2>
+
+    <form action="/baseball_add">
+        <label>ID</label>
+        <input type="number" name="id" required><br>
+
+        <label>選手名</label>
+        <input type="text" name="name" required><br>
+
+        <label>ポジション</label>
+        <input type="text" name="position" required><br>
+
+        <label>背番号</label>
+        <input type="number" name="number" required><br>
+
+        <input type="submit" value="登録">
+    </form>
+
+    <a href="/baseball">一覧に戻る</a>
+</body>
+</html>

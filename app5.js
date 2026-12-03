@@ -97,5 +97,22 @@ let players = [
 app.get("/baseball", (req, res) => {
     res.render('baseball', { data: players });
 });
+app.get("/baseball_add", (req, res) => {
+    let id = Number(req.query.id);
+    let name = req.query.name;
+    let position = req.query.position;
+    let number = Number(req.query.number);
+
+    let newdata = {
+        id: id,
+        name: name,
+        position: position,
+        number: number
+    };
+
+    players.push(newdata);
+
+    res.redirect('/baseball');
+});
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
