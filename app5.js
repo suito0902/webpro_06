@@ -1,8 +1,11 @@
+"use strict";
+
 const express = require("express");
 const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
+app.use(express.urlencoded({ extended: true }));
 
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
@@ -124,43 +127,71 @@ let station2 = [
     { id:6, code:"JE17", name:"千葉みなと駅", change:"千葉都市モノレール", passengers:16602, distance:39.0 },
     { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
 ];
+
+// 一覧表示
 app.get("/keiyo2", (req, res) => {
     res.render('keiyo2', { data: station2 });
 });
 
+// 新規登録画面
+app.get("/keiyo2/create", (req, res) => {
+    res.redirect('/public/keiyo2_new.html');
+});
+
+// 新規登録処理
+app.post("/keiyo2", (req, res) => {
+    const id = Math.max(0, ...station2.map(row => row.id)) + 1;
+
+    const newdata = {
+        id: id,
+        code: req.body.code,
+        name: req.body.name,
+        change: req.body.change,
+        passengers: Number(req.body.passengers),
+        distance: Number(req.body.distance)
+    };
+
+    station2.push(newdata);
+    res.redirect('/keiyo2');
+});
+
+// 詳細表示
 app.get("/keiyo2/:number", (req, res) => {
     const number = Number(req.params.number);
-
-    console.log("number:", number);
-    console.log("station2.length:", station2.length);
-
     const detail = station2[number];
 
     if (detail === undefined) {
         return res.status(404).send("駅のデータが見つかりません");
     }
 
-    res.render('keiyo2_detail', { data: detail });
+    res.render('keiyo2_detail', { id: number, data: detail });
 });
 
-app.get("/keiyo2_add", (req, res) => {
-    let id = Number(req.query.id);
-    let code = req.query.code;
-    let name = req.query.name;
-    let change = req.query.change;
-    let passengers = Number(req.query.passengers);
-    let distance = Number(req.query.distance);
+// 編集画面
+app.get("/keiyo2/edit/:number", (req, res) => {
+    const number = Number(req.params.number);
+    const detail = station2[number];
 
-    let newdata = {
-        id: id,
-        code: code,
-        name: name,
-        change: change,
-        passengers: passengers,
-        distance: distance
-    };
+    if (detail === undefined) {
+        return res.status(404).send("駅のデータが見つかりません");
+    }
 
-    station2.push(newdata);
+    res.render('keiyo2_edit', { id: number, data: detail });
+});
+
+// 更新処理
+app.post("/keiyo2/update/:number", (req, res) => {
+    const number = Number(req.params.number);
+
+    if (station2[number] === undefined) {
+        return res.status(404).send("駅のデータが見つかりません");
+    }
+
+    station2[number].code = req.body.code;
+    station2[number].name = req.body.name;
+    station2[number].change = req.body.change;
+    station2[number].passengers = Number(req.body.passengers);
+    station2[number].distance = Number(req.body.distance);
 
     res.redirect('/keiyo2');
 });
