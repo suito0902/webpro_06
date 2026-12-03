@@ -63,8 +63,6 @@ app.get("/janken", (req, res) => {
   res.render( 'janken', display );
 });
 
-app.listen(8080, () => console.log("Example app listening on port 8080!"));
-
 let station = [
     { id:1, code:"JE01", name:"東京駅"},
     { id:2, code:"JE07", name:"舞浜駅"},
@@ -88,3 +86,16 @@ app.get("/keiyo_add", (req, res) => {
 
     res.render('db1', { data: station });
 });
+
+let players = [
+    { id:1, name:"大谷翔平", position:"投手・指名打者", number:17 },
+    { id:2, name:"イチロー", position:"外野手", number:51 },
+    { id:3, name:"松井秀喜", position:"外野手", number:55 },
+    { id:4, name:"坂本勇人", position:"内野手", number:6 }
+];
+
+app.get("/baseball", (req, res) => {
+    res.render('baseball', { data: players });
+});
+
+app.listen(8080, () => console.log("Example app listening on port 8080!"));
