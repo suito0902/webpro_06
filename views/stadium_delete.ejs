@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title><%= data.name %>の削除</title>
+    <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+    <h2><%= data.name %>の削除確認</h2>
+
+    <p>以下のデータを削除しますか？</p>
+
+    <table border="1">
+        <tr><th>項目</th><th>データ</th></tr>
+        <tr><td>ID</td><td><%= data.id %></td></tr>
+        <tr><td>球場名</td><td><%= data.name %></td></tr>
+        <tr><td>所在地</td><td><%= data.location %></td></tr>
+        <tr><td>使用球団</td><td><%= data.team %></td></tr>
+        <tr><td>収容人数</td><td><%= data.capacity %>人</td></tr>
+        <tr><td>開場年</td><td><%= data.year %>年</td></tr>
+        <tr><td>グラウンドの種類</td><td><%= data.ground %></td></tr>
+    </table>
+
+    <form action="/stadium/delete/<%= id %>" method="POST">
+        <input type="submit" value="削除する">
+    </form>
+
+    <a href="/stadium/<%= id %>">キャンセル</a>
+</body>
+</html>

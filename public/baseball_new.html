@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>野球選手登録</title>
+    <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+    <h2>野球選手登録</h2>
+
+    <form action="/baseball" method="POST">
+        <label>選手名</label>
+        <input type="text" name="name" required><br>
+
+        <label>所属球団</label>
+        <input type="text" name="team" required><br>
+
+        <label>ポジション</label>
+        <input type="text" name="position" required><br>
+
+        <label>背番号</label>
+        <input type="number" name="number" min="0" required><br>
+
+        <label>年齢</label>
+        <input type="number" name="age" min="0" required><br>
+
+        <label>投打</label>
+        <input type="text" name="throwbat" required><br>
+
+        <input type="submit" value="登録">
+    </form>
+
+    <a href="/baseball">選手一覧に戻る</a>
+</body>
+</html>

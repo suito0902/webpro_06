@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>プロ野球球団登録</title>
+    <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+    <h2>プロ野球球団登録</h2>
+
+    <form action="/team" method="POST">
+        <label>球団名</label>
+        <input type="text" name="name" required><br>
+
+        <label>所属リーグ</label>
+        <input type="text" name="league" required><br>
+
+        <label>本拠地球場</label>
+        <input type="text" name="stadium" required><br>
+
+        <label>監督名</label>
+        <input type="text" name="manager" required><br>
+
+        <label>創設年</label>
+        <input type="number" name="year" min="1" required><br>
+
+        <label>日本一回数</label>
+        <input type="number" name="championships" min="0" required><br>
+
+        <input type="submit" value="登録">
+    </form>
+
+    <a href="/team">球団一覧に戻る</a>
+</body>
+</html>

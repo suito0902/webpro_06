@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title><%= data.name %>の編集</title>
+    <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+    <h2><%= data.name %>の編集</h2>
+
+    <form action="/team/update/<%= id %>" method="POST">
+        <table border="1">
+            <tr><th>項目</th><th>データ</th></tr>
+
+            <tr>
+                <td>ID</td>
+                <td><%= data.id %></td>
+            </tr>
+
+            <tr>
+                <td>球団名</td>
+                <td><input type="text" name="name" value="<%= data.name %>" required></td>
+            </tr>
+
+            <tr>
+                <td>所属リーグ</td>
+                <td><input type="text" name="league" value="<%= data.league %>" required></td>
+            </tr>
+
+            <tr>
+                <td>本拠地球場</td>
+                <td><input type="text" name="stadium" value="<%= data.stadium %>" required></td>
+            </tr>
+
+            <tr>
+                <td>監督名</td>
+                <td><input type="text" name="manager" value="<%= data.manager %>" required></td>
+            </tr>
+
+            <tr>
+                <td>創設年</td>
+                <td><input type="number" name="year" value="<%= data.year %>" min="1" required></td>
+            </tr>
+
+            <tr>
+                <td>日本一回数</td>
+                <td><input type="number" name="championships" value="<%= data.championships %>" min="0" required></td>
+            </tr>
+        </table>
+
+        <input type="submit" value="更新">
+    </form>
+
+    <a href="/team/<%= id %>">詳細画面に戻る</a>
+</body>
+</html>

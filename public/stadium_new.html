@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>プロ野球球場登録</title>
+    <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+    <h2>プロ野球球場登録</h2>
+
+    <form action="/stadium" method="POST">
+        <label>球場名</label>
+        <input type="text" name="name" required><br>
+
+        <label>所在地</label>
+        <input type="text" name="location" required><br>
+
+        <label>使用球団</label>
+        <input type="text" name="team" required><br>
+
+        <label>収容人数</label>
+        <input type="number" name="capacity" min="1" required><br>
+
+        <label>開場年</label>
+        <input type="number" name="year" min="1" required><br>
+
+        <label>グラウンドの種類</label>
+        <input type="text" name="ground" required><br>
+
+        <input type="submit" value="登録">
+    </form>
+
+    <a href="/stadium">球場一覧に戻る</a>
+</body>
+</html>

@@ -1,0 +1,132 @@
+/* ページ全体 */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f3;
+    color: #263238;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* 見出し */
+h1, h2 {
+    background-color: #142d4e;
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* 説明文 */
+p {
+    line-height: 1.8;
+}
+
+/* 表 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin: 25px 0;
+    border: 1px solid #d0d7de;
+}
+
+th {
+    background-color: #142d4e;
+    color: white;
+    padding: 14px;
+    border: 1px solid #d0d7de;
+}
+
+td {
+    padding: 14px;
+    border: 1px solid #d0d7de;
+}
+
+tr:nth-child(even) {
+    background-color: #edf5f0;
+}
+
+tr:hover {
+    background-color: #e0eee5;
+}
+
+/* リンク */
+a {
+    display: inline-block;
+    color: #24734a;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 8px 10px 8px 0;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* 入力フォーム */
+form {
+    background-color: white;
+    padding: 24px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+label {
+    display: inline-block;
+    width: 150px;
+    font-weight: bold;
+}
+
+/* 入力欄 */
+input[type="text"],
+input[type="number"] {
+    width: 280px;
+    max-width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #b0bec5;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/* 登録・更新ボタン */
+input[type="submit"] {
+    background-color: #24734a;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+input[type="submit"]:hover {
+    background-color: #195c39;
+}
+
+/* 削除ボタン */
+form[action*="/delete/"] input[type="submit"] {
+    background-color: #b83232;
+}
+
+/* メニュー画面 */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background-color: white;
+    border-left: 6px solid #24734a;
+    border-radius: 6px;
+    padding: 20px;
+    margin: 18px 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+li a {
+    font-size: 20px;
+}

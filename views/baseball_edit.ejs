@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title><%= data.name %>の編集</title>
+    <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+    <h2><%= data.name %>の編集</h2>
+
+    <form action="/baseball/update/<%= id %>" method="POST">
+        <table border="1">
+            <tr><th>項目</th><th>データ</th></tr>
+
+            <tr>
+                <td>ID</td>
+                <td><%= data.id %></td>
+            </tr>
+
+            <tr>
+                <td>選手名</td>
+                <td><input type="text" name="name" value="<%= data.name %>" required></td>
+            </tr>
+
+            <tr>
+                <td>所属球団</td>
+                <td><input type="text" name="team" value="<%= data.team %>" required></td>
+            </tr>
+
+            <tr>
+                <td>ポジション</td>
+                <td><input type="text" name="position" value="<%= data.position %>" required></td>
+            </tr>
+
+            <tr>
+                <td>背番号</td>
+                <td><input type="number" name="number" value="<%= data.number %>" min="0" required></td>
+            </tr>
+
+            <tr>
+                <td>年齢</td>
+                <td><input type="number" name="age" value="<%= data.age %>" min="0" required></td>
+            </tr>
+
+            <tr>
+                <td>投打</td>
+                <td><input type="text" name="throwbat" value="<%= data.throwbat %>" required></td>
+            </tr>
+        </table>
+
+        <input type="submit" value="更新">
+    </form>
+
+    <a href="/baseball/<%= id %>">詳細画面に戻る</a>
+</body>
+</html>

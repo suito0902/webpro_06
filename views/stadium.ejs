@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>プロ野球球場一覧</title>
+    <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+    <h2>プロ野球球場一覧</h2>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>球場名</th>
+            <th>所在地</th>
+        </tr>
+
+        <% let number = 0 %>
+        <% for(let row of data) { %>
+        <tr>
+            <td><%= row.id %></td>
+            <td>
+                <a href="/stadium/<%= number %>">
+                    <%= row.name %>
+                </a>
+            </td>
+            <td><%= row.location %></td>
+        </tr>
+        <% number += 1 %>
+        <% } %>
+    </table>
+
+    <p>
+        <a href="/stadium/create">球場を追加する</a>
+    </p>
+
+    <a href="/report">メニュー画面に戻る</a>
+</body>
+</html>
